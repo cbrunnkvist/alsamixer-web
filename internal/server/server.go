@@ -32,12 +32,12 @@ type Server struct {
 type Theme string
 
 const (
-	ThemeTerminal     Theme = "terminal"
 	ThemeModern       Theme = "modern"
 	ThemeMuji         Theme = "muji"
 	ThemeMobile       Theme = "mobile"
 	ThemeCreative     Theme = "creative"
 	ThemeLinuxConsole Theme = "linux-console"
+	ThemeIce          Theme = "ice"
 )
 
 type ViewMode string
@@ -51,12 +51,12 @@ const (
 const defaultTheme = ThemeLinuxConsole
 
 var allowedThemes = map[Theme]struct{}{
-	ThemeTerminal:     {},
 	ThemeModern:       {},
 	ThemeMuji:         {},
 	ThemeMobile:       {},
 	ThemeCreative:     {},
 	ThemeLinuxConsole: {},
+	ThemeIce:          {},
 }
 
 type pageData struct {

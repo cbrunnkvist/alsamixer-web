@@ -38,10 +38,3 @@ A vibrant and energetic theme with high contrast and bold colors.
 | Desktop | Mobile |
 |---------|--------|
 | ![Desktop Creative](assets/desktop-creative.png) | ![Mobile Creative](assets/mobile-creative.png) |
-
-### Terminal
-A dark, technical theme for those who love the command line vibe.
-
-| Desktop | Mobile |
-|---------|--------|
-| ![Desktop Terminal](assets/desktop-terminal.png) | ![Mobile Terminal](assets/mobile-terminal.png) |

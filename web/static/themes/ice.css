@@ -1,0 +1,7 @@
+@import url('/static/themes/linux-console.css');
+body.theme-ice {
+  --bg:#060810; --bg-grad:radial-gradient(1200px 600px at 50% -10%,#12183a 0%,transparent 60%);
+  --panel:#0c1020; --strip:#090c19; --line:#1c2444; --line-hi:#38458a;
+  --text:#c6d0ff; --dim:#8e9ad6; --accent:#8ea2ff; --accent-glow:rgba(142,162,255,.35);
+  --lo:#67e8f9; --mid:#a78bfa; --hi:#f472b6; --mute:#f472b6;
+}

@@ -159,6 +159,13 @@ func TestServerRoutes(t *testing.T) {
 			expectedBody:   "/static/themes/modern.css",
 		},
 		{
+			name:           "GET / with Ice theme",
+			method:         "GET",
+			path:           "/?theme=ice",
+			expectedStatus: http.StatusOK,
+			expectedBody:   "/static/themes/ice.css",
+		},
+		{
 			name:           "GET / with invalid theme falls back to default",
 			method:         "GET",
 			path:           "/?theme=unknown",

@@ -118,11 +118,11 @@ func TestControlsTemplateExecutesWithMockData(t *testing.T) {
 	// Basic smoke checks for required ARIA attributes and roles
 	checks := []string{
 		"role=\"main\"",
-		"role=\"slider\"",
+		"type=\"range\"",
 		"role=\"switch\"",
-		"aria-valuemin=\"0\"",
-		"aria-valuemax=\"100\"",
-		"aria-valuenow=\"75\"",
+		"min=\"0\"",
+		"max=\"100\"",
+		"value=\"75\"",
 		"aria-valuetext=\"75%\"",
 		"aria-live=\"polite\"",
 		"class=\"sr-only\"",

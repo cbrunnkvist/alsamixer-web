@@ -472,3 +472,88 @@ func (m *Mixer) IsOpen() bool {
 	defer m.mu.Unlock()
 	return m.open
 }
+
+// Snapshot reads each card using a single mixer handle, avoiding repeated enumeration.
+func (m *Mixer) Snapshot() (*StateSnapshot, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if !m.open {
+		return nil, fmt.Errorf("mixer is closed")
+	}
+	cards, err := alsalib.EnumerateCards()
+	if err != nil {
+		return nil, fmt.Errorf("enumerate cards: %w", err)
+	}
+	if len(cards) == 0 {
+		return nil, fmt.Errorf("no sound cards found")
+	}
+	snapshot := &StateSnapshot{Cards: make(map[uint]CardState)}
+	for _, card := range cards {
+		mixer, err := alsalib.MixerOpen(uint(card.ID))
+		if err != nil {
+			log.Printf("Failed to open card %d: %v", card.ID, err)
+			continue
+		}
+		state := CardState{Controls: make(map[string]ControlState)}
+		for i := 0; i < mixer.NumCtls(); i++ {
+			ctl, err := mixer.CtlByIndex(uint(i))
+			if err != nil {
+				continue
+			}
+			if ctl.Type() != alsalib.SNDRV_CTL_ELEM_TYPE_INTEGER && ctl.Type() != alsalib.SNDRV_CTL_ELEM_TYPE_BOOLEAN {
+				continue
+			}
+			// Match the first control with this name, as the existing lookups do.
+			first, err := mixer.CtlByName(ctl.Name())
+			if err != nil {
+				continue
+			}
+			value := ControlState{}
+			if ctl.Type() == alsalib.SNDRV_CTL_ELEM_TYPE_INTEGER {
+				min, _ := first.RangeMin()
+				max, _ := first.RangeMax()
+				if max == min {
+					continue
+				}
+				n := int(first.NumValues())
+				value.Volume = make([]int, n)
+				raw := make([]int32, n)
+				if err := first.Array(&raw); err != nil {
+					ok := true
+					for j := 0; j < n; j++ {
+						v, e := first.Value(uint(j))
+						if e != nil {
+							ok = false
+							break
+						}
+						raw[j] = int32(v)
+					}
+					if !ok {
+						continue
+					}
+				}
+				if max > min {
+					for j, v := range raw {
+						value.Volume[j] = (int(v) - min) * 100 / (max - min)
+					}
+				}
+			}
+			name := strings.Replace(ctl.Name(), " Volume", " Switch", 1)
+			sw, err := mixer.CtlByName(name)
+			if err == nil && sw.Type() == alsalib.SNDRV_CTL_ELEM_TYPE_BOOLEAN {
+				value.Mute = true
+				for j := 0; j < int(sw.NumValues()); j++ {
+					v, e := sw.Value(uint(j))
+					if e != nil || v != 0 {
+						value.Mute = false
+						break
+					}
+				}
+			}
+			state.Controls[ctl.Name()] = value
+		}
+		mixer.Close()
+		snapshot.Cards[uint(card.ID)] = state
+	}
+	return snapshot, nil
+}

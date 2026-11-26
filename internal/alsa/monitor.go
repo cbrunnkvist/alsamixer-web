@@ -3,7 +3,6 @@ package alsa
 import (
 	"log"
 	"os"
-	"strings"
 	"sync"
 	"time"
 
@@ -101,7 +100,7 @@ func (m *Monitor) monitorLoop() {
 
 	log.Printf("ALSA monitor loop started")
 
-	ticker := time.NewTicker(100 * time.Millisecond)
+	ticker := time.NewTicker(500 * time.Millisecond)
 	defer ticker.Stop()
 
 	for {
@@ -161,57 +160,12 @@ func (m *Monitor) configWatcherLoop() {
 }
 
 func (m *Monitor) getCurrentState() *StateSnapshot {
-	cards, err := m.mixer.ListCards()
+	state, err := m.mixer.Snapshot()
 	if err != nil {
-		log.Printf("Failed to list cards: %v", err)
+		log.Printf("Failed to get mixer state: %v", err)
 		return nil
 	}
-
-	snapshot := &StateSnapshot{
-		Cards: make(map[uint]CardState),
-	}
-
-	for _, card := range cards {
-		controls, err := m.mixer.ListControls(card.ID)
-		if err != nil {
-			log.Printf("Failed to list controls for card %d: %v", card.ID, err)
-			continue
-		}
-
-		cardState := CardState{
-			Controls: make(map[string]ControlState),
-		}
-
-		for _, control := range controls {
-			if control.Type != "integer" && control.Type != "boolean" {
-				continue
-			}
-
-			controlState := ControlState{}
-
-			if control.Type == "integer" {
-				volume, err := m.mixer.GetVolume(card.ID, control.Name)
-				if err != nil {
-					log.Printf("Failed to get volume for %s on card %d: %v", control.Name, card.ID, err)
-					continue
-				}
-				controlState.Volume = volume
-			}
-
-			switchControlName := strings.Replace(control.Name, " Volume", " Switch", 1)
-			mute, err := m.mixer.GetMute(card.ID, switchControlName)
-			if err != nil {
-				mute = false
-			}
-			controlState.Mute = mute
-
-			cardState.Controls[control.Name] = controlState
-		}
-
-		snapshot.Cards[card.ID] = cardState
-	}
-
-	return snapshot
+	return state
 }
 
 // computeDelta compares current and last state, returning only what changed

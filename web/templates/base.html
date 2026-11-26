@@ -42,11 +42,11 @@
             <label for="theme-select" class="theme-switcher__label">Theme</label>
             <select id="theme-select" name="theme" class="theme-switcher__select" onchange="this.form.submit()">
               <option value="linux-console" {{if eq $theme "linux-console"}}selected{{end}}>Linux Console</option>
+              <option value="ice" {{if eq $theme "ice"}}selected{{end}}>Ice</option>
               <option value="modern" {{if eq $theme "modern"}}selected{{end}}>Modern</option>
               <option value="muji" {{if eq $theme "muji"}}selected{{end}}>Muji</option>
               <option value="mobile" {{if eq $theme "mobile"}}selected{{end}}>Mobile</option>
               <option value="creative" {{if eq $theme "creative"}}selected{{end}}>Creative</option>
-              <option value="terminal" {{if eq $theme "terminal"}}selected{{end}}>Terminal</option>
             </select>
           </form>
         </div>
@@ -64,6 +64,7 @@
           Connected
         </span>
       </div>
+      {{if or (eq $theme "linux-console") (eq $theme "ice")}}<div class="mixer-keys" aria-hidden="true"><kbd>Tab</kbd> next <kbd>←↑→↓</kbd> adjust <kbd>Home</kbd><kbd>End</kbd> min / max <kbd>Space</kbd> toggle</div>{{end}}
     </footer>
   </body>
 </html>

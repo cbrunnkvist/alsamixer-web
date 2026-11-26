@@ -82,15 +82,15 @@
     var control = findControl(cardId, controlName)
     if (!control) return
 
-    var slider = control.querySelector('.mixer-control__volume[role="slider"]')
+    var slider = control.querySelector('.mixer-control__range')
     if (!slider) return
 
     var clamped = Math.max(0, Math.min(100, parseInt(volume, 10) || 0))
-    slider.setAttribute('aria-valuenow', String(clamped))
+    slider.value = String(clamped)
     slider.setAttribute('aria-valuetext', clamped + '%')
-    slider.style.setProperty('--volume-percent', clamped + '%')
+    slider.closest('.mixer-control__volume').style.setProperty('--volume-percent', clamped + '%')
 
-    var valueEl = slider.querySelector('.mixer-control__value')
+    var valueEl = control.querySelector('.mixer-control__value')
     if (valueEl) {
       valueEl.textContent = String(clamped)
     }
@@ -245,7 +245,7 @@
       if (statusEl) {
         statusEl.classList.remove('is-disconnected')
         var valueEl = statusEl.querySelector('[data-connection-state]')
-        if (valueEl) valueEl.textContent = '✅ Connected'
+        if (valueEl) valueEl.textContent = document.body.matches('.theme-linux-console, .theme-ice') ? 'Connected' : '✅ Connected'
       }
     }
     source.onerror = function() {
@@ -253,7 +253,7 @@
       if (statusEl) {
         statusEl.classList.add('is-disconnected')
         var valueEl = statusEl.querySelector('[data-connection-state]')
-        if (valueEl) valueEl.textContent = '❌ Disconnected'
+        if (valueEl) valueEl.textContent = document.body.matches('.theme-linux-console, .theme-ice') ? 'Disconnected' : '❌ Disconnected'
       }
     }
 

@@ -14,7 +14,7 @@
   <section class="mixer-card" aria-labelledby="card-{{.ID}}" data-card-id="{{.ID}}" data-current-view="playback">
     <header class="mixer-card__header">
       <div class="mixer-card__title-row">
-        <h2 id="card-{{.ID}}" class="mixer-card__title">{{.Name}}</h2>
+        <h2 id="card-{{.ID}}" class="mixer-card__title">{{.Name}} <small class="mixer-card__count"></small></h2>
       </div>
       {{if .Description}}
       <p class="mixer-card__description">{{.Description}}</p>
@@ -55,31 +55,16 @@
   <div class="mixer-control__body">
     {{/* Volume slider */}}
     {{if .HasVolume}}
-    <div
-      class="mixer-control__volume"
-      id="volume-{{.CardID}}-{{.ID}}"
-      role="slider"
-      tabindex="0"
-      aria-label="{{.VolumeAriaLabel}}"
-      aria-valuemin="{{.VolumeMin}}"
-      aria-valuemax="{{.VolumeMax}}"
-      aria-valuenow="{{.VolumeNow}}"
-      aria-valuetext="{{.VolumeText}}"
-      aria-describedby="volume-help-{{.ID}}"
-      data-control-kind="volume"
-      data-card-id="{{.CardID}}"
-      data-control-name="{{.Name}}"
-      data-base-name="{{.BaseName}}"
-      data-volume-step="{{.VolumeStep}}"
-      style="--volume-percent: {{.VolumeNow}}%;">
+    <div class="mixer-control__volume" style="--volume-percent: {{.VolumeNow}}%;">
       <div class="mixer-control__volume-track">
         <div class="mixer-control__volume-fill" aria-hidden="true"></div>
+        <input type="range" class="mixer-control__range"
+          id="volume-{{.CardID}}-{{.ID}}" min="{{.VolumeMin}}" max="{{.VolumeMax}}" step="1"
+          value="{{.VolumeNow}}" aria-label="{{.VolumeAriaLabel}}" aria-valuetext="{{.VolumeText}}"
+          data-card-id="{{.CardID}}" data-control-name="{{.Name}}" data-base-name="{{.BaseName}}">
       </div>
-      <span class="mixer-control__value" aria-hidden="true">{{.VolumeText}}</span>
+      <output class="mixer-control__value" for="volume-{{.CardID}}-{{.ID}}" aria-hidden="true">{{.VolumeNow}}</output>
     </div>
-    <p id="volume-help-{{.ID}}" class="sr-only">
-      Use left and right arrow keys to adjust the volume for {{.Name}}.
-    </p>
     {{end}}
 
     {{/* Mute toggle */}}

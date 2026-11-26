@@ -76,13 +76,16 @@
       controls[j].classList.toggle('is-filtered', !show)
     }
 
+    var count = card.querySelector('.mixer-card__count')
+    if (count) count.textContent = visibleControls(card).length + ' controls'
     updateEmptyState(card, view)
     setActiveIndex(card, 0)
   }
 
   function applyCompact(card) {
     // Compact mode (carousel) for viewports narrower than desktop
-    var compact = window.matchMedia('(max-width: 959px)').matches
+    var isGridTheme = document.body.classList.contains('theme-linux-console') || document.body.classList.contains('theme-ice')
+    var compact = !isGridTheme && window.matchMedia('(max-width: 959px)').matches
     card.classList.toggle('is-compact', compact)
 
     // Lock body scroll if any card is in compact mode (carousel view)

@@ -82,3 +82,7 @@ func (m *Mixer) HasCaptureVolume(card uint, control string) (bool, error) {
 func (m *Mixer) HasCaptureSwitch(card uint, control string) (bool, error) {
 	return false, fmt.Errorf("alsa mixer is not supported on this platform")
 }
+
+func (m *Mixer) Snapshot() (*StateSnapshot, error) {
+	return nil, fmt.Errorf("alsa mixer is not supported on this platform")
+}
