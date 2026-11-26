@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
@@ -21,8 +22,6 @@ func init() {
 }
 
 func main() {
-	log.Println("alsamixer-web starting...")
-
 	cfg, err := config.Load()
 	if err != nil {
 		log.Printf("failed to load config: %v", err)
@@ -30,10 +29,26 @@ func main() {
 		os.Exit(2)
 	}
 
-	hub := sse.NewHub()
-	go hub.Run()
+	if cfg.Help {
+		fmt.Print(config.HelpText())
+		return
+	}
 
+	hub := sse.NewHub()
 	srv := server.NewServer(cfg, hub)
+	if err := srv.ConfigureLayouts(cfg.OverrideLayout); err != nil {
+		log.Printf("invalid layout: %v", err)
+		os.Exit(2)
+	}
+	if cfg.PreviewLayout {
+		if err := srv.PreviewLayout(os.Stdout); err != nil {
+			log.Printf("preview failed: %v", err)
+			os.Exit(1)
+		}
+		return
+	}
+	log.Println("alsamixer-web starting...")
+	go hub.Run()
 
 	sigCh := make(chan os.Signal, 1)
 	signal.Notify(sigCh, syscall.SIGINT, syscall.SIGTERM)

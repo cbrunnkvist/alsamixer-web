@@ -1,370 +1,52 @@
-/**
- * Modern 2026 Theme for ALSA Mixer Web
- * 
- * A high-end, futuristic aesthetic inspired by modern automotive displays
- * and sleek digital audio workstations. 
- */
-
-:root {
-  /* Core Palette - Dark Slate / Midnight */
-  --mod-bg-deep: #050608;
-  --mod-bg-surface: rgba(13, 15, 20, 0.9);
-  --mod-bg-glass: rgba(25, 30, 40, 0.5);
-  
-  /* Accents - Electric Indigo & Cyan */
-  --mod-accent: #6366f1;
-  --mod-accent-glow: rgba(99, 102, 241, 0.5);
-  --mod-cyan: #22d3ee;
-  --mod-teal: #14b8a6;
-  
-  /* Semantic Colors */
-  --mod-mute: #f43f5e;
-  --mod-mute-bg: rgba(244, 63, 94, 0.1);
-  --mod-success: #10b981;
-  
-  /* Neutral / Text */
-  --mod-text-hi: #ffffff;
-  --mod-text-mid: #94a3b8;
-  --mod-text-lo: #475569;
-  --mod-border: rgba(255, 255, 255, 0.05);
-  --mod-border-bright: rgba(255, 255, 255, 0.12);
-
-  /* Measurements */
-  --mod-radius-lg: 32px;
-  --mod-radius-md: 20px;
-  --mod-radius-sm: 10px;
-  --mod-font: "Inter", "Geist", system-ui, -apple-system, sans-serif;
-}
-
-/* ============================================
-   BASE OVERRIDES
-   ============================================ */
-
-body.theme-modern {
-  background-color: var(--mod-bg-deep);
-  background-image: 
-    radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 90% 90%, rgba(34, 211, 238, 0.08) 0%, transparent 50%);
-  background-attachment: fixed;
-  color: var(--mod-text-hi);
-  font-family: var(--mod-font);
-  -webkit-font-smoothing: antialiased;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-}
-
-/* ============================================
-   APP SHELL
-   ============================================ */
-
-body.theme-modern .app-header {
-  background: rgba(10, 11, 14, 0.8);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--mod-border);
-  padding: 1rem 2.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-body.theme-modern .app-title {
-  font-weight: 900;
-  font-size: 1.25rem;
-  letter-spacing: -0.04em;
-  background: linear-gradient(to right, #fff, #94a3b8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-body.theme-modern .app-main {
-  padding: 3rem 2.5rem;
-}
-
-body.theme-modern .app-footer {
-  background: transparent;
-  border-top: 1px solid var(--mod-border);
-  color: var(--mod-text-lo);
-  padding: 2rem 2.5rem;
-  font-size: 0.75rem;
-}
-
-/* ============================================
-   MIXER COMPONENTS
-   ============================================ */
-
-body.theme-modern .mixer-stream {
-  background: transparent;
-  border: none;
-  padding: 0;
-}
-
-body.theme-modern .mixer-card {
-  background: var(--mod-bg-surface);
-  border: 1px solid var(--mod-border);
-  border-radius: var(--mod-radius-lg);
-  padding: 2.5rem;
-  margin-bottom: 3rem;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-}
-
-body.theme-modern .mixer-card__header {
-  margin-bottom: 2.5rem;
-  border-bottom: 1px solid var(--mod-border);
-  padding-bottom: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-body.theme-modern .mixer-card__title {
-  font-weight: 800;
-  font-size: 1.75rem;
-  letter-spacing: -0.03em;
-  color: var(--mod-text-hi);
-  margin: 0;
-}
-
-body.theme-modern .mixer-card__view {
-  background: rgba(0, 0, 0, 0.2);
-  padding: 4px;
-  border-radius: 12px;
-  display: inline-flex;
-  width: fit-content;
-}
-
-body.theme-modern .mixer-card__view-button {
-  background: transparent;
-  border: none;
-  color: var(--mod-text-lo);
-  border-radius: 8px;
-  padding: 0.5rem 1.25rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-body.theme-modern .mixer-card__view-button:hover {
-  color: var(--mod-text-mid);
-}
-
-body.theme-modern .mixer-card__view-button[aria-pressed="true"] {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-}
-
-body.theme-modern .mixer-card__controls {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 2rem;
-}
-
-/* ============================================
-   CONTROL CARDS
-   ============================================ */
-
-body.theme-modern .mixer-control {
-  background: var(--mod-bg-glass);
-  border: 1px solid var(--mod-border);
-  border-radius: var(--mod-radius-md);
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  position: relative;
-  overflow: hidden;
-  backdrop-filter: blur(10px);
-}
-
-body.theme-modern .mixer-control:hover {
-  border-color: rgba(99, 102, 241, 0.3);
-  transform: translateY(-8px) scale(1.02);
-  background: rgba(35, 40, 55, 0.6);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
-}
-
-body.theme-modern .mixer-control__label {
-  font-size: 0.65rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--mod-text-mid);
-  text-align: center;
-  margin: 0;
-  line-height: 1.5;
-  height: 2.5em;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* ============================================
-   INTEGRATED VERTICAL SLIDER
-   ============================================ */
-
-body.theme-modern .mixer-control__volume {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  width: 100%;
-}
-
-body.theme-modern .mixer-control__volume-track {
-  width: 64px;
-  height: 240px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid var(--mod-border);
-  border-radius: 18px;
-  position: relative;
-  cursor: pointer;
-  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.6);
-  overflow: hidden;
-}
-
-body.theme-modern .mixer-control__volume-fill {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  height: var(--volume-percent, 0%);
-  background: linear-gradient(to top, var(--mod-accent) 0%, var(--mod-cyan) 100%);
-  transition: height 0.15s cubic-bezier(0.2, 0, 0, 1);
-  box-shadow: 0 0 30px var(--mod-accent-glow);
-}
-
-/* The thumb indicator line */
-body.theme-modern .mixer-control__volume-fill::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 6px;
-  background: #fff;
-  box-shadow: 0 0 15px #fff;
-  border-radius: 3px;
-}
-
-body.theme-modern .mixer-control__value {
-  font-family: "JetBrains Mono", "Menlo", monospace;
-  font-size: 1rem;
-  font-weight: 800;
-  color: #fff;
-  text-shadow: 0 0 10px rgba(255,255,255,0.3);
-}
-
-/* ============================================
-   TOGGLE BUTTONS
-   ============================================ */
-
-body.theme-modern .mixer-control__toggle {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--mod-border);
-  border-radius: 12px;
-  color: var(--mod-text-mid);
-  padding: 0.75rem;
-  font-size: 0.65rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  width: 100%;
-  text-align: center;
-}
-
-body.theme-modern .mixer-control__toggle:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: var(--mod-border-bright);
-}
-
-body.theme-modern .mixer-control__toggle[aria-checked="true"] {
-  background: var(--mod-mute-bg);
-  border-color: var(--mod-mute);
-  color: var(--mod-mute);
-}
-
-/* Mute interaction with slider */
-body.theme-modern .mixer-control:has(.mixer-control__toggle--mute[aria-checked="true"]) .mixer-control__volume-fill {
-  background: linear-gradient(to top, #1e293b 0%, #334155 100%);
-  box-shadow: none;
-  opacity: 0.3;
-}
-
-body.theme-modern .mixer-control__toggle--capture[aria-checked="true"] {
-  background: rgba(16, 185, 129, 0.05);
-  border-color: var(--mod-success);
-  color: var(--mod-success);
-}
-
-/* ============================================
-   FORM ELEMENTS
-   ============================================ */
-
-body.theme-modern .card-switcher,
-body.theme-modern .theme-switcher {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-body.theme-modern select {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--mod-border);
-  color: #fff;
-  padding: 0.5rem 1rem;
-  border-radius: 12px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.75rem center;
-  background-size: 1rem;
-  padding-right: 2.5rem;
-}
-
-body.theme-modern select:focus {
-  border-color: var(--mod-accent);
-  outline: none;
-  box-shadow: 0 0 0 3px var(--mod-accent-glow);
-}
-
-body.theme-modern .card-switcher__label,
-body.theme-modern .theme-switcher__label {
-  font-size: 0.65rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--mod-text-lo);
-}
-
-/* ============================================
-   RESPONSIVE
-   ============================================ */
-
-@media (max-width: 768px) {
-  body.theme-modern .app-header {
-    padding: 1rem 1.5rem;
-    flex-direction: column;
-    gap: 1.5rem;
-    align-items: flex-start;
-  }
-  
-  body.theme-modern .mixer-card {
-    padding: 1.5rem;
-  }
-  
-  body.theme-modern .mixer-card__controls {
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-    gap: 1.25rem;
-  }
-}
+/* Modern: cyan and indigo controls on a dark panel. */
+body.theme-modern { --bg:#070910; --panel:#0e111b; --strip:#121623; --well:#070910; --line:#1d2335; --line-hi:#343d5c; --text:#e6e9f5; --dim:#8f98b3; --a1:#22d3ee; --a2:#6366f1; --ring:rgba(34,211,238,.45); color-scheme:dark; min-height:100dvh; background:radial-gradient(900px 500px at 8% -5%,rgba(99,102,241,.16),transparent 60%),radial-gradient(800px 500px at 95% 105%,rgba(34,211,238,.10),transparent 60%),var(--bg); color:var(--text); font:14px/1.4 Inter,ui-sans-serif,system-ui,sans-serif; -webkit-font-smoothing:antialiased }
+.theme-modern .app-header { padding:14px 28px; border-bottom:1px solid var(--line); background:rgba(7,9,16,.6); backdrop-filter:blur(10px) }
+.theme-modern .app-title { font-size:15px; font-weight:800; letter-spacing:.14em; background:linear-gradient(90deg,#fff,#9aa6ff); background-clip:text; -webkit-background-clip:text; color:transparent }
+.theme-modern :is(.card-switcher__label,.theme-switcher__label) { color:var(--dim); font-size:11px; font-weight:600; letter-spacing:.12em }
+.theme-modern :is(.card-switcher__select,.theme-switcher__select) { min-width:0; min-height:34px; padding:0 10px; font-size:12px; color:var(--text); background:var(--strip); border:1px solid var(--line-hi); border-radius:10px }
+.theme-modern .app-main { padding:28px }
+.theme-modern .mixer-shell { max-width:1120px }
+.theme-modern .mixer-stream { padding:0; border:0; border-radius:0 }
+.theme-modern .mixer-card { background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 40%),var(--panel); border:1px solid var(--line); border-radius:24px; box-shadow:0 40px 100px -40px #000,inset 0 1px 0 rgba(255,255,255,.05) }
+.theme-modern .mixer-card__header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; padding:22px 26px 16px }
+.theme-modern .mixer-card__title { margin:0; font-size:22px; font-weight:800; letter-spacing:-.01em }
+.theme-modern .mixer-card__count { margin-left:10px; font-size:13px; font-weight:500; color:var(--dim); letter-spacing:0 }
+.theme-modern .mixer-card__description { flex-basis:100%; margin:0; color:var(--dim) }
+.theme-modern .mixer-card__view { gap:2px; margin:0; padding:4px; background:var(--well); border:1px solid var(--line); border-radius:14px }
+.theme-modern .mixer-card__view-button { min-height:38px; padding:0 18px; border:0; border-radius:10px; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--dim) }
+.theme-modern .mixer-card__view-button[aria-pressed="true"] { color:#05060b; background:linear-gradient(135deg,var(--a1),#7dd3fc); box-shadow:0 6px 20px -6px var(--ring) }
+.theme-modern .mixer-card__controls { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; padding:10px 26px 28px }
+.theme-modern .mixer-control { width:160px; padding:18px 14px 14px; display:flex; flex-direction:column; align-items:center; gap:14px; background:var(--strip); border:1px solid var(--line); border-radius:20px }
+.theme-modern .mixer-control:hover { border-color:var(--line-hi) }
+.theme-modern .mixer-control:focus-within { border-color:var(--a1); box-shadow:0 0 0 1px var(--a1),0 16px 40px -16px var(--ring) }
+.theme-modern .mixer-control__header { width:100% }
+.theme-modern .mixer-control__label { margin:0; display:flex; align-items:center; justify-content:center; height:34px; text-align:center; font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--dim) }
+.theme-modern .mixer-control__description { color:var(--dim); font-size:11px }
+.theme-modern .mixer-control__body { width:100%; display:flex; flex-direction:column; align-items:center; gap:6px }
+.theme-modern .mixer-control__volume { display:flex; flex-direction:column; align-items:center; gap:14px; margin-bottom:8px }
+.theme-modern .mixer-control__volume-track { position:relative; width:56px; height:clamp(150px,28vh,210px); border-radius:20px; background:var(--well); box-shadow:inset 0 2px 8px rgba(0,0,0,.6),0 0 0 1px var(--line) }
+.theme-modern .mixer-control__volume-fill { position:absolute; inset:0; background:linear-gradient(to top,var(--a2),var(--a1)); clip-path:inset(calc(100% - var(--volume-percent)) 0 0 0 round 0 0 20px 20px); pointer-events:none }
+.theme-modern .mixer-control__volume-track::after { content:""; position:absolute; left:-6px; right:-6px; height:4px; border-radius:4px; bottom:calc(var(--volume-percent) - 2px); background:#fff; box-shadow:0 0 14px 2px var(--ring); pointer-events:none }
+.theme-modern .mixer-control__range { inset:0 -10px; width:calc(100% + 20px); appearance:none; -webkit-appearance:none; background:transparent }
+.theme-modern .mixer-control__range::-webkit-slider-thumb { -webkit-appearance:none; inline-size:32px; block-size:100%; background:transparent; border:0 }
+.theme-modern .mixer-control__range::-moz-range-thumb { inline-size:32px; block-size:100%; background:transparent; border:0 }
+.theme-modern .mixer-control__value { font:700 22px ui-monospace,monospace; font-variant-numeric:tabular-nums }
+.theme-modern .mixer-control__value::after { content:"%"; margin-left:2px; color:var(--dim); font-size:11px; font-weight:500 }
+.theme-modern .mixer-control__toggle { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:44px; padding:0 12px; color:var(--dim); background:var(--well); border:1px solid var(--line); border-radius:12px; cursor:pointer }
+.theme-modern .mixer-control__toggle-label { font-size:0 }
+.theme-modern .mixer-control__toggle-label::before { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase }
+.theme-modern .mixer-control__toggle--mute .mixer-control__toggle-label::before { content:"Mute" }
+.theme-modern .mixer-control__toggle--capture .mixer-control__toggle-label::before { content:"Capture" }
+.theme-modern .mixer-control__toggle::after { content:""; flex:none; width:30px; height:18px; border-radius:9px; background:var(--line-hi) radial-gradient(circle at 9px 50%,#fff 6px,transparent 6.5px) }
+.theme-modern .mixer-control__toggle[aria-checked="true"] { color:var(--text); border-color:var(--line-hi) }
+.theme-modern .mixer-control__toggle[aria-checked="true"]::after { background:var(--a1) radial-gradient(circle at 21px 50%,#fff 6px,transparent 6.5px) }
+.theme-modern .mixer-control__toggle--mute[aria-checked="true"]::after { background-color:#fb7185 }
+.theme-modern .app-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; padding:12px 28px; border-color:var(--line); color:var(--dim); font-size:12px }
+.theme-modern .connection-status { align-items:center; color:var(--dim); font-weight:600 }
+.theme-modern .connection-status__label { display:none }
+.theme-modern .connection-status::before { content:""; width:8px; height:8px; border-radius:50%; background:#34d399; box-shadow:0 0 10px #34d399 }
+.theme-modern .connection-status.is-disconnected::before { background:#fb7185 }
+.theme-modern .mixer-keys kbd { font:11px ui-monospace,monospace; color:var(--text); background:var(--strip); border:1px solid var(--line-hi); border-bottom-width:2px; border-radius:6px; padding:1px 6px; margin:0 4px 0 12px }
+.theme-modern :is(button,select,input):focus-visible { outline:2px solid var(--a1); outline-offset:2px }
+@media(max-width:720px) { .theme-modern .app-header,.theme-modern .app-main,.theme-modern .app-footer { padding-inline:14px } .theme-modern .mixer-card__header { padding-inline:18px } .theme-modern .mixer-card__controls { padding-inline:14px } .theme-modern .mixer-control { width:calc(50% - 8px) } }
+@media(pointer:coarse) { .theme-modern .mixer-keys { display:none } .theme-modern :is(.card-switcher__select,.theme-switcher__select) { font-size:16px; min-height:44px } .theme-modern .mixer-card__view-button { min-height:44px } }

@@ -286,3 +286,85 @@ body.theme-creative .mixer-control__range {
 /* Keep a usable target even when a theme's decorative track is narrow. */
 .mixer-control__volume-track { min-width: 28px; }
 body.theme-creative .mixer-control__volume-track { min-height: 28px; }
+
+/* Mixer gestures should not select labels or invoke the iOS text callout. */
+.app-shell,
+.app-shell .app-title,
+.app-shell .mixer-control,
+.app-shell .mixer-control *,
+.app-shell .mixer-card__header,
+.app-shell .mixer-card__header *,
+.app-shell .app-footer,
+.app-shell .app-footer * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* A gesture that starts on the slider adjusts it; the rest of the page scrolls. */
+.app-shell .mixer-control .mixer-control__range {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Native range thumbs travel by their center. Extend the input by half the
+   thumb size at each end so that 0–100% matches the painted track. */
+.app-shell .mixer-control .mixer-control__range {
+  top: -16px;
+  bottom: auto;
+  height: calc(100% + 32px);
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+}
+.app-shell .mixer-control .mixer-control__range::-webkit-slider-runnable-track {
+  inline-size: 100%;
+  block-size: 100%;
+  background: transparent;
+  border: 0;
+}
+.app-shell .mixer-control .mixer-control__range::-moz-range-track {
+  inline-size: 100%;
+  block-size: 100%;
+  background: transparent;
+  border: 0;
+}
+.app-shell .mixer-control .mixer-control__range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  inline-size: 32px;
+  block-size: 100%;
+  background: transparent;
+  border: 0;
+}
+.app-shell .mixer-control .mixer-control__range::-moz-range-thumb {
+  inline-size: 32px;
+  block-size: 100%;
+  background: transparent;
+  border: 0;
+}
+.app-shell.theme-creative .mixer-control .mixer-control__range {
+  top: 0;
+  left: -16px;
+  width: calc(100% + 32px);
+  height: 100%;
+}
+@media (min-width: 960px) {
+  .app-shell.theme-mobile .mixer-control .mixer-control__range {
+    top: 0;
+    left: -16px;
+    width: calc(100% + 32px);
+    height: 100%;
+  }
+}
+@media (forced-colors: active) {
+  .app-shell .mixer-control .mixer-control__range {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    appearance: auto;
+    -webkit-appearance: auto;
+  }
+}

@@ -1,296 +1,55 @@
-/**
- * Muji Theme - "No-brand quality goods"
- * 
- * Philosophy: Minimal ornamentation, functional clarity, natural textures.
- * Earthy neutrals, generous whitespace, calm atmosphere.
- */
-
-:root {
-  --muji-bg-body: #f4f1ea;
-  --muji-bg-card: #ffffff;
-  --muji-text: #333333;
-  --muji-text-muted: #717171;
-  --muji-accent-red: #7f0019;
-  --muji-border: #d9d4c9;
-  --muji-border-light: #e8e4dc;
-  
-  --muji-radius: 1px; /* Sharper, more precise corners */
-  --muji-font: "Helvetica Neue", Helvetica, Arial, "Hiragino Sans", "Noto Sans JP", sans-serif;
-  --muji-font-mono: "SF Mono", "Monaco", "Inconsolata", monospace;
-}
-
-/* ========================================
-   Base & Overrides
-   ======================================== */
-
-body.theme-muji {
-  background-color: var(--muji-bg-body);
-  color: var(--muji-text);
-  font-family: var(--muji-font);
-  line-height: 1.5;
-  letter-spacing: 0.03em;
-  -webkit-font-smoothing: antialiased;
-}
-
-body.theme-muji .app-header {
-  background-color: var(--muji-accent-red);
-  color: #ffffff;
-  padding: 1rem 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-body.theme-muji .app-title {
-  font-weight: 500;
-  letter-spacing: 0.25em;
-  font-size: 1rem;
-  text-transform: uppercase;
-}
-
-body.theme-muji .app-main {
-  padding: 3rem 2rem;
-  background-color: transparent;
-}
-
-body.theme-muji .app-footer {
-  background-color: transparent;
-  border-top: 1px solid var(--muji-border);
-  color: var(--muji-text-muted);
-  padding: 1.5rem 2rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
-}
-
-/* ========================================
-   Mixer UI Components
-   ======================================== */
-
-body.theme-muji .mixer-stream {
-  background: transparent;
-  border: none;
-  padding: 0;
-}
-
-body.theme-muji .mixer-card {
-  background-color: var(--muji-bg-card);
-  border: 1px solid var(--muji-border);
-  border-radius: var(--muji-radius);
-  padding: 2.5rem;
-  margin-bottom: 3rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-}
-
-body.theme-muji .mixer-card__header {
-  border-bottom: 1px solid var(--muji-text); /* Sharp black line */
-  margin-bottom: 2.5rem;
-  padding-bottom: 0.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-body.theme-muji .mixer-card__title {
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  font-size: 1.25rem;
-  margin: 0;
-}
-
-body.theme-muji .mixer-card__view {
-  margin-top: 0;
-}
-
-body.theme-muji .mixer-card__view-button {
-  background: transparent;
-  border: 1px solid var(--muji-border);
-  border-radius: 0;
-  padding: 0.35rem 0.75rem;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--muji-text-muted);
-}
-
-body.theme-muji .mixer-card__view-button[aria-pressed="true"] {
-  background: var(--muji-text);
-  border-color: var(--muji-text);
-  color: #ffffff;
-}
-
-body.theme-muji .mixer-card__controls {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 3rem 2rem;
-}
-
-/* Hide badges - too much clutter for Muji */
-body.theme-muji .mixer-control__type-badges {
-  display: none;
-}
-
-/* Control Card */
-body.theme-muji .mixer-control {
-  background-color: transparent;
-  border: none;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-body.theme-muji .mixer-control__label {
-  font-size: 0.75rem;
-  font-weight: 500;
-  margin: 0;
-  color: var(--muji-text);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  line-height: 1.4;
-  min-height: 2.8em; /* Ensure alignment */
-}
-
-/* Volume Slider */
-body.theme-muji .mixer-control__volume {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  align-items: center;
-}
-
-body.theme-muji .mixer-control__volume-track {
-  width: 24px;
-  height: 160px;
-  background-color: #f0f0f0;
-  border: 1px solid var(--muji-border-light);
-  border-radius: 0;
-  position: relative;
-  cursor: pointer;
-}
-
-body.theme-muji .mixer-control__volume-fill {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  height: var(--volume-percent, 0%);
-  background-color: var(--muji-text); /* Black bar like LCD segments */
-  transition: height 150ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Muted state shows as red */
-body.theme-muji .mixer-control:has(.mixer-control__toggle--mute[aria-checked="true"]) .mixer-control__volume-fill {
-  background-color: var(--muji-accent-red);
-  opacity: 0.4;
-}
-
-body.theme-muji .mixer-control__value {
-  font-family: var(--muji-font-mono);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  color: var(--muji-text);
-}
-
-/* Toggle Switches */
-body.theme-muji .mixer-control__toggle {
-  background-color: #ffffff;
-  border: 1px solid var(--muji-border);
-  border-radius: 0;
-  color: var(--muji-text-muted);
-  padding: 0.4rem;
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 100ms ease;
-  width: 100%;
-}
-
-body.theme-muji .mixer-control__toggle:hover {
-  border-color: var(--muji-text);
-  color: var(--muji-text);
-}
-
-body.theme-muji .mixer-control__toggle[aria-checked="true"] {
-  background-color: var(--muji-accent-red);
-  border-color: var(--muji-accent-red);
-  color: #ffffff;
-}
-
-/* Specifically for Mute when active */
-body.theme-muji .mixer-control__toggle--mute[aria-checked="true"] {
-  background-color: var(--muji-accent-red);
-}
-
-/* Specifically for Capture when active */
-body.theme-muji .mixer-control__toggle--capture[aria-checked="true"] {
-  background-color: #4a7c44; /* Moss green for capture */
-  border-color: #4a7c44;
-}
-
-/* ========================================
-   Form Elements
-   ======================================== */
-
-body.theme-muji .app-header__controls {
-  gap: 1.5rem;
-}
-
-body.theme-muji select {
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 0;
-  padding: 0.25rem 0.5rem;
-  color: #ffffff;
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
-}
-
-body.theme-muji select option {
-  color: var(--muji-text);
-  background-color: #ffffff;
-}
-
-body.theme-muji .card-switcher__label,
-body.theme-muji .theme-switcher__label {
-  font-size: 0.65rem;
-  font-weight: 500;
-  color: #ffffff;
-  opacity: 0.7;
-  letter-spacing: 0.1em;
-}
-
-/* Status */
-body.theme-muji .connection-status {
-  color: #ffffff;
-  opacity: 0.8;
-  font-size: 0.7rem;
-}
-
-body.theme-muji .connection-status__label {
-  font-size: 0.6rem;
-  letter-spacing: 0.15em;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  body.theme-muji .mixer-card__controls {
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-  }
-}
-
-@media (max-width: 480px) {
-  body.theme-muji .mixer-card__controls {
-    grid-template-columns: 1fr;
-  }
-  
-  body.theme-muji .app-header {
-    flex-direction: column;
-    gap: 1rem;
-    align-items: flex-start;
-  }
-}
+/* Muji: unbleached paper, kraft labels and restrained maroon accents. */
+body.theme-muji { --bg:#ede7da; --paper:#f8f5ee; --strip:#fbf9f4; --kraft:#ddd2bb; --slot:#e6decb; --line:#d3c9b4; --line-2:#8a8072; --ink:#2e2a26; --text-2:#6b6256; --maroon:#7f0019; color-scheme:light; min-height:100dvh; background:var(--bg); color:var(--ink); font:14px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased }
+.theme-muji .app-header { min-height:56px; padding:10px 32px; background:var(--maroon); color:var(--paper) }
+.theme-muji .app-title { font-size:14px; font-weight:700; letter-spacing:.32em }
+.theme-muji :is(.card-switcher__label,.theme-switcher__label) { font-size:10.5px; font-weight:600; letter-spacing:.18em; opacity:1 }
+.theme-muji :is(.card-switcher__select,.theme-switcher__select) { min-width:0; min-height:34px; padding:0 10px; font-size:12px; color:var(--ink); background:var(--paper); border:1px solid var(--paper); border-radius:0 }
+.theme-muji .app-main { padding:40px 32px }
+.theme-muji .mixer-shell { max-width:1120px }
+.theme-muji .mixer-stream { padding:0; border:0; border-radius:0 }
+.theme-muji .mixer-card { background:var(--paper); border:1px solid var(--line) }
+.theme-muji .mixer-card__header { padding:28px 32px 0 }
+.theme-muji .mixer-card__title { margin:0; font-size:20px; font-weight:500; letter-spacing:.14em }
+.theme-muji .mixer-card__count { margin-left:14px; font-size:12px; font-weight:400; letter-spacing:.14em; text-transform:uppercase; color:var(--text-2) }
+.theme-muji .mixer-card__description { color:var(--text-2) }
+.theme-muji .mixer-card__view { gap:8px; margin:20px 0 0; padding:0 0 20px; border-bottom:1px solid var(--ink) }
+.theme-muji .mixer-card__view-button { min-height:36px; padding:0 16px; border:1px solid var(--line-2); border-radius:0; font-size:11px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--text-2) }
+.theme-muji .mixer-card__view-button[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:var(--paper) }
+.theme-muji .mixer-card__controls { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; padding:28px 32px 36px; background:radial-gradient(circle,var(--line) 1px,transparent 1.4px) 0 0/18px 18px }
+.theme-muji .mixer-control { width:168px; padding:16px 14px 14px; display:flex; flex-direction:column; align-items:center; gap:14px; background:var(--strip); border:1px solid var(--line) }
+.theme-muji .mixer-control:hover { border-color:var(--line-2) }
+.theme-muji .mixer-control:focus-within { border-color:var(--ink); box-shadow:0 0 0 1px var(--ink) }
+.theme-muji .mixer-control__header { width:100% }
+.theme-muji .mixer-control__label { margin:0; min-height:32px; padding-bottom:8px; border-bottom:1px solid var(--line); font-size:10.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; line-height:1.35 }
+.theme-muji .mixer-control__description { color:var(--text-2); font-size:11px }
+.theme-muji .mixer-control__body { width:100%; display:flex; flex-direction:column; align-items:center; gap:6px }
+.theme-muji .mixer-control__volume { width:100%; display:flex; flex-direction:column; align-items:center; gap:14px; margin-bottom:8px }
+.theme-muji .mixer-control__volume-track { position:relative; width:26px; height:clamp(150px,28vh,210px); background:var(--slot); border:1px solid var(--line-2) }
+.theme-muji .mixer-control__volume-track::before { content:""; position:absolute; left:-21px; top:-1px; bottom:-1px; width:10px; background:linear-gradient(var(--line-2),var(--line-2)) top/100% 1px no-repeat,repeating-linear-gradient(to top,var(--line-2) 0 1px,transparent 1px 10%); pointer-events:none }
+.theme-muji .mixer-control__volume-fill { position:absolute; left:0; right:0; bottom:0; height:var(--volume-percent); background:var(--ink); pointer-events:none }
+.theme-muji .mixer-control__volume-track::after { content:""; position:absolute; left:-8px; right:-8px; height:2px; bottom:calc(var(--volume-percent) - 1px); background:var(--maroon); pointer-events:none }
+.theme-muji .mixer-control__range { inset:0 -24px; width:calc(100% + 48px); appearance:none; -webkit-appearance:none; background:transparent }
+.theme-muji .mixer-control__range::-webkit-slider-thumb { -webkit-appearance:none; inline-size:32px; block-size:100%; background:transparent; border:0 }
+.theme-muji .mixer-control__range::-moz-range-thumb { inline-size:32px; block-size:100%; background:transparent; border:0 }
+.theme-muji .mixer-control__value { position:relative; display:block; width:min(112px,100%); padding:7px 12px 6px 30px; text-align:right; background:var(--kraft); color:var(--ink); clip-path:polygon(12px 0,100% 0,100% 100%,0 100%,0 12px); font-size:24px; font-weight:500; font-variant-numeric:tabular-nums; letter-spacing:.02em }
+.theme-muji .mixer-control__value::before { content:""; position:absolute; left:12px; top:50%; width:9px; height:9px; margin-top:-4px; border-radius:50%; background:var(--strip); box-shadow:inset 0 0 0 1px var(--line-2) }
+.theme-muji .mixer-control__value::after { content:"%"; margin-left:2px; font-size:11px; letter-spacing:.08em }
+.theme-muji .mixer-control__toggle { display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:0 12px; color:var(--ink); background:transparent; border:1px solid var(--line-2); cursor:pointer }
+.theme-muji .mixer-control__toggle::before { content:""; flex:none; width:13px; height:13px; border:1.5px solid currentColor }
+.theme-muji .mixer-control__toggle[aria-checked="true"] { background:var(--ink); border-color:var(--ink); color:var(--paper) }
+.theme-muji .mixer-control__toggle[aria-checked="true"]::before { background:currentColor }
+.theme-muji .mixer-control__toggle--mute[aria-checked="true"] { background:var(--maroon); border-color:var(--maroon) }
+.theme-muji .mixer-control__toggle-label { font-size:0 }
+.theme-muji .mixer-control__toggle-label::before { font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase }
+.theme-muji .mixer-control__toggle--mute .mixer-control__toggle-label::before { content:"Mute" }
+.theme-muji .mixer-control__toggle--capture .mixer-control__toggle-label::before { content:"Capture" }
+.theme-muji .app-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; padding:14px 32px; border-color:var(--line-2); color:var(--text-2); font-size:11px; letter-spacing:.12em; text-transform:uppercase }
+.theme-muji .connection-status { align-items:center; color:var(--ink); font-weight:600 }
+.theme-muji .connection-status__label { display:none }
+.theme-muji .connection-status::before { content:""; width:8px; height:8px; background:var(--ink) }
+.theme-muji .connection-status.is-disconnected::before { background:var(--maroon) }
+.theme-muji .mixer-keys kbd { font:11px "Helvetica Neue",Helvetica,Arial,sans-serif; letter-spacing:.06em; color:var(--ink); border:1px solid var(--line-2); padding:1px 6px; margin:0 6px 0 14px }
+.theme-muji :is(button,select,input):focus-visible { outline:2px solid var(--maroon); outline-offset:2px }
+.theme-muji .app-header select:focus-visible { outline-color:var(--paper) }
+@media(max-width:720px) { .theme-muji .app-header,.theme-muji .app-main,.theme-muji .app-footer { padding-inline:14px } .theme-muji .app-main { padding-block:20px } .theme-muji .mixer-card__header { padding:20px 16px 0 } .theme-muji .mixer-card__controls { padding:18px 12px 24px; gap:12px } .theme-muji .mixer-control { width:calc(50% - 6px); padding-inline:10px } }
+@media(pointer:coarse) { .theme-muji .mixer-keys { display:none } .theme-muji :is(.card-switcher__select,.theme-switcher__select) { font-size:16px; min-height:44px } .theme-muji .mixer-card__view-button { min-height:44px } }

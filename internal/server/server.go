@@ -27,6 +27,7 @@ type Server struct {
 	tmpl    *template.Template
 	mixer   *alsa.Mixer
 	monitor *alsa.Monitor
+	layouts map[string][]string
 }
 
 type Theme string
@@ -282,6 +283,9 @@ func (s *Server) loadCardsForFilter(selectedCardID int, viewMode ViewMode) []car
 			})
 		}
 
+		if ids, ok := s.layouts[card.Name]; ok {
+			cv.Controls = applyLayout(cv.Controls, ids)
+		}
 		result = append(result, cv)
 	}
 
