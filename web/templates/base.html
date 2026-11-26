@@ -5,6 +5,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ block "title" . }}ALSA Mixer Web{{ end }}</title>
+    <meta name="theme-color" content="#080e0c">
+    <link rel="manifest" href="/static/manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png">
 
     {{ $theme := or .Theme "linux-console" }}
 
@@ -46,7 +50,7 @@
               <option value="modern" {{if eq $theme "modern"}}selected{{end}}>Modern</option>
               <option value="muji" {{if eq $theme "muji"}}selected{{end}}>Muji</option>
               <option value="mobile" {{if eq $theme "mobile"}}selected{{end}}>Mobile</option>
-              <option value="creative" {{if eq $theme "creative"}}selected{{end}}>Creative</option>
+              <option value="neon" {{if eq $theme "neon"}}selected{{end}}>Neon</option>
             </select>
           </form>
         </div>
@@ -64,7 +68,7 @@
           Connected
         </span>
       </div>
-      {{if or (eq $theme "linux-console") (eq $theme "ice") (eq $theme "modern") (eq $theme "muji")}}<div class="mixer-keys" aria-hidden="true"><kbd>Tab</kbd> next <kbd>←↑→↓</kbd> adjust <kbd>Home</kbd><kbd>End</kbd> min / max <kbd>Space</kbd> toggle</div>{{end}}
+      {{if or (eq $theme "linux-console") (eq $theme "ice") (eq $theme "modern") (eq $theme "muji") (eq $theme "neon")}}<div class="mixer-keys" aria-hidden="true"><kbd>Tab</kbd> next <kbd>←↑→↓</kbd> adjust <kbd>Home</kbd><kbd>End</kbd> min / max <kbd>Space</kbd> toggle</div>{{end}}
     </footer>
   </body>
 </html>

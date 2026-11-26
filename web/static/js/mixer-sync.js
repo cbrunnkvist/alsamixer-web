@@ -245,7 +245,7 @@
       if (statusEl) {
         statusEl.classList.remove('is-disconnected')
         var valueEl = statusEl.querySelector('[data-connection-state]')
-        if (valueEl) valueEl.textContent = document.body.matches('.theme-linux-console, .theme-ice, .theme-modern, .theme-muji') ? 'Connected' : '✅ Connected'
+        if (valueEl) valueEl.textContent = document.body.matches('.theme-linux-console, .theme-ice, .theme-modern, .theme-muji, .theme-neon') ? 'Connected' : '✅ Connected'
       }
     }
     source.onerror = function() {
@@ -253,7 +253,7 @@
       if (statusEl) {
         statusEl.classList.add('is-disconnected')
         var valueEl = statusEl.querySelector('[data-connection-state]')
-        if (valueEl) valueEl.textContent = document.body.matches('.theme-linux-console, .theme-ice, .theme-modern, .theme-muji') ? 'Disconnected' : '❌ Disconnected'
+        if (valueEl) valueEl.textContent = document.body.matches('.theme-linux-console, .theme-ice, .theme-modern, .theme-muji, .theme-neon') ? 'Disconnected' : '❌ Disconnected'
       }
     }
 

@@ -36,7 +36,7 @@ const (
 	ThemeModern       Theme = "modern"
 	ThemeMuji         Theme = "muji"
 	ThemeMobile       Theme = "mobile"
-	ThemeCreative     Theme = "creative"
+	ThemeNeon         Theme = "neon"
 	ThemeLinuxConsole Theme = "linux-console"
 	ThemeIce          Theme = "ice"
 )
@@ -55,7 +55,7 @@ var allowedThemes = map[Theme]struct{}{
 	ThemeModern:       {},
 	ThemeMuji:         {},
 	ThemeMobile:       {},
-	ThemeCreative:     {},
+	ThemeNeon:         {},
 	ThemeLinuxConsole: {},
 	ThemeIce:          {},
 }
@@ -471,8 +471,13 @@ func (s *Server) setupRoutes() {
 	s.mux.Handle("/events", s.hub)
 
 	// Static file server (embedded)
-	staticFS := http.FileServer(http.FS(web.StaticFS()))
-	s.mux.Handle("/static/", http.StripPrefix("/static/", staticFS))
+	staticFS := http.StripPrefix("/static/", http.FileServer(http.FS(web.StaticFS())))
+	s.mux.Handle("/static/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/static/manifest.webmanifest" {
+			w.Header().Set("Content-Type", "application/manifest+json")
+		}
+		staticFS.ServeHTTP(w, r)
+	}))
 
 	// Control endpoints (legacy - keep for backwards compatibility)
 	s.mux.HandleFunc("POST /control/volume", s.VolumeHandler)

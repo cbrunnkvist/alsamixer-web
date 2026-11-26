@@ -12,7 +12,7 @@ alsamixer-web brings the classic alsamixer experience to the web. It's a Go back
 
 ## Features
 
-- **Multiple themes** — Linux Console, Ice, Modern, Muji, Creative, Mobile
+- **Multiple themes** — Linux Console, Ice, Modern, Muji, Neon, Mobile
 - **Real-time sync** — Server-Sent Events keep the UI in sync with ALSA state
 - **Responsive** — Works on desktop and mobile browsers
 - **Playback/Capture views** — Filter controls by type (matching alsamixer behavior)

@@ -83,14 +83,9 @@
   }
 
   function applyCompact(card) {
-    // Compact mode (carousel) for viewports narrower than desktop
-    var isGridTheme = document.body.classList.contains('theme-linux-console') || document.body.classList.contains('theme-ice')
-    var compact = !isGridTheme && window.matchMedia('(max-width: 959px)').matches
+    // Only the Mobile theme uses the horizontal carousel.
+    var compact = document.body.classList.contains('theme-mobile') && window.matchMedia('(max-width: 959px)').matches
     card.classList.toggle('is-compact', compact)
-
-    // Lock body scroll if any card is in compact mode (carousel view)
-    var anyCompact = document.querySelector('.mixer-card.is-compact') !== null
-    document.documentElement.classList.toggle('is-locked', anyCompact)
   }
 
   function debounce(func, wait) {
