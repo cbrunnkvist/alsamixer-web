@@ -14,6 +14,8 @@ const controlsTemplatePath = "controls.html"
 // template so tests can verify execution without depending on the final
 // view-model implementation.
 type ControlView struct {
+	VolumeID    string
+	Label       string
 	ID          string
 	Name        string
 	BaseName    string

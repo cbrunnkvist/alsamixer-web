@@ -32,9 +32,18 @@ Optimized specifically for touch devices with a focus on large, tactile controls
 |---------|--------|
 | ![Desktop Mobile](assets/desktop-mobile.png) | ![Mobile Mobile](assets/mobile-mobile.png) |
 
-### Creative
-A vibrant and energetic theme with high contrast and bold colors.
+### Ice
+
+A cool-toned theme with crisp blue accents.
 
 | Desktop | Mobile |
 |---------|--------|
-| ![Desktop Creative](assets/desktop-creative.png) | ![Mobile Creative](assets/mobile-creative.png) |
+| ![Desktop Ice](assets/desktop-ice.png) | ![Mobile Ice](assets/mobile-ice.png) |
+
+### Neon
+
+A dark theme with bright accents.
+
+| Desktop | Mobile |
+|---------|--------|
+| ![Desktop Neon](assets/desktop-neon.png) | ![Mobile Neon](assets/mobile-neon.png) |

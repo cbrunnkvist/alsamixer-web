@@ -39,6 +39,30 @@ body.theme-muji { --bg:#ede7da; --paper:#f8f5ee; --strip:#fbf9f4; --kraft:#ddd2b
 .theme-muji .mixer-control__toggle[aria-checked="true"] { background:var(--ink); border-color:var(--ink); color:var(--paper) }
 .theme-muji .mixer-control__toggle[aria-checked="true"]::before { background:currentColor }
 .theme-muji .mixer-control__toggle--mute[aria-checked="true"] { background:var(--maroon); border-color:var(--maroon) }
+.theme-muji .mixer-control__toggle--mute[aria-checked="true"]::before {
+  content:"✓";
+  display:grid;
+  place-items:center;
+  background:var(--paper);
+  color:var(--maroon);
+  border-color:var(--paper);
+  font-size:11px;
+  font-weight:700;
+  line-height:1;
+}
+.theme-muji .mixer-control:has(.mixer-control__toggle--mute[aria-checked="true"]) {
+  background:var(--paper);
+}
+.theme-muji .mixer-control:has(.mixer-control__toggle--mute[aria-checked="true"]) .mixer-control__label,
+.theme-muji .mixer-control:has(.mixer-control__toggle--mute[aria-checked="true"]) .mixer-control__value {
+  color:var(--text-2);
+}
+.theme-muji .mixer-control:has(.mixer-control__toggle--mute[aria-checked="true"]) .mixer-control__volume-fill {
+  background:var(--line-2);
+}
+.theme-muji .mixer-control:has(.mixer-control__toggle--mute[aria-checked="true"]) .mixer-control__volume-track::after {
+  background:var(--text-2);
+}
 .theme-muji .mixer-control__toggle-label { font-size:0 }
 .theme-muji .mixer-control__toggle-label::before { font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase }
 .theme-muji .mixer-control__toggle--mute .mixer-control__toggle-label::before { content:"Mute" }

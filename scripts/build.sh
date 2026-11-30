@@ -25,7 +25,7 @@ for PLATFORM in "${PLATFORMS[@]}"; do
 
     # Build the binary with stripped symbols and version injection
     GOOS=$GOOS GOARCH=$GOARCH go build \
-        -ldflags="-s -w -X main.version=$VERSION" \
+        -ldflags="-s -w -X github.com/user/alsamixer-web/internal/server.buildVersion=$VERSION" \
         -o "$OUTPUT_DIR/$BINARY_NAME" \
         ./cmd/alsamixer-web
 

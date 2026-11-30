@@ -64,6 +64,13 @@ a {
   font-size: 0.85rem;
 }
 
+.app-version {
+  display: block;
+  margin-block-start: 0.35rem;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
 .connection-status {
   display: inline-flex;
   gap: 0.5rem;

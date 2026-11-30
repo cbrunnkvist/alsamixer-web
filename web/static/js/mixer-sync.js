@@ -73,26 +73,13 @@
   }
 
   function updateVolume(cardId, controlName, volume) {
-    // Skip ALL updates during active drag
-    if (activeDragControl && isControlInPayload(controlName)) {
-      debug.log('[SSE] skipping volume update during drag:', controlName, volume)
-      return
-    }
-
-    var control = findControl(cardId, controlName)
-    if (!control) return
-
-    var slider = control.querySelector('.mixer-control__range')
-    if (!slider) return
-
-    var clamped = Math.max(0, Math.min(100, parseInt(volume, 10) || 0))
-    slider.value = String(clamped)
-    slider.setAttribute('aria-valuetext', clamped + '%')
-    slider.closest('.mixer-control__volume').style.setProperty('--volume-percent', clamped + '%')
-
-    var valueEl = control.querySelector('.mixer-control__value')
-    if (valueEl) {
-      valueEl.textContent = String(clamped)
+    var sliders = document.querySelectorAll('.mixer-control__range[data-volume-id]')
+    for (var i = 0; i < sliders.length; i++) {
+      var slider = sliders[i]
+      if (slider.dataset.cardId === String(cardId) && slider.dataset.volumeId === controlName) {
+        if (window.app.confirmMixerVolume) window.app.confirmMixerVolume(slider, volume)
+        return
+      }
     }
   }
 
@@ -189,14 +176,8 @@
     if (!payload || !payload.state) return
 
     // Check if this is a card-based update (monitor) or direct update (handler)
-    var isCardBased = payload.state.Cards && !payload.state['1']
+    var isCardBased = payload.state.Cards
     
-    // Skip ALL updates during active drag - the UI is already up to date
-    if (activeDragControl) {
-      debug.log('[SSE mixer-update] skipping during active drag')
-      return
-    }
-
     if (isCardBased) {
       // Monitor format: state.Cards[cardId].Controls[controlName]
       var cards = payload.state.Cards

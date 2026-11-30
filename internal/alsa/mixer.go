@@ -553,6 +553,12 @@ func (m *Mixer) Snapshot() (*StateSnapshot, error) {
 			state.Controls[ctl.Name()] = value
 		}
 		mixer.Close()
+		volumes, err := listSimpleVolumes(Card{ID: uint(card.ID), Name: card.Name})
+		if err == nil {
+			for _, volume := range volumes {
+				state.Controls[volume.ID] = ControlState{Volume: []int{volume.Value}}
+			}
+		}
 		snapshot.Cards[uint(card.ID)] = state
 	}
 	return snapshot, nil

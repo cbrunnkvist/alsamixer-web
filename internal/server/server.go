@@ -61,6 +61,7 @@ var allowedThemes = map[Theme]struct{}{
 }
 
 type pageData struct {
+	Version      string
 	Theme        string
 	Cards        []cardView
 	SelectedCard uint
@@ -76,6 +77,9 @@ type cardView struct {
 }
 
 type controlView struct {
+	VolumeID         string
+	LayoutAlias      string
+	Label            string
 	ID               string
 	CardID           uint
 	Name             string
@@ -136,36 +140,6 @@ func extractBaseName(controlName string) string {
 	return controlName
 }
 
-// shouldSkipControl returns true if the control should be hidden from the UI.
-// This matches alsamixer's filtering logic to show only user-relevant controls.
-func shouldSkipControl(controlName, view string) bool {
-	name := strings.ToLower(controlName)
-
-	// Skip internal/low-level ALSA controls that users shouldn't manipulate
-	skipPatterns := []string{
-		"pcm",         // Low-level PCM controls
-		"rate",        // Sample rate controls
-		"clock",       // Clock source
-		"iec958",      // Raw digital I/O (shown as S/PDIF in alsamixer, but only enum type)
-		"channel map", // Channel mapping
-		"routing",     // Signal routing
-		"mux",         // Multiplexer
-		"loopback",    // Loopback controls
-	}
-
-	for _, pattern := range skipPatterns {
-		if strings.Contains(name, pattern) {
-			// Exception: Some controls like "Pre-amp" should be shown
-			if strings.Contains(name, "pre-amp") {
-				return false
-			}
-			return true
-		}
-	}
-
-	return false
-}
-
 func (s *Server) loadCards() []cardView {
 	return s.loadCardsForFilter(-1, ViewModeAll)
 }
@@ -189,99 +163,7 @@ func (s *Server) loadCardsForFilter(selectedCardID int, viewMode ViewMode) []car
 
 		cv := cardView{ID: card.ID, Name: card.Name}
 
-		controls, err := s.mixer.ListControls(card.ID)
-		if err != nil {
-			log.Printf("failed to list controls for card %d: %v", card.ID, err)
-			result = append(result, cv)
-			continue
-		}
-
-		for _, ctrl := range controls {
-			// Only show controls that have volume (integer type with range)
-			if ctrl.Type != "integer" {
-				continue
-			}
-
-			// Determine view type based on actual ALSA capabilities
-			hasPlaybackVol, _ := s.mixer.HasPlaybackVolume(card.ID, ctrl.Name)
-			hasPlaybackSw, _ := s.mixer.HasPlaybackSwitch(card.ID, ctrl.Name)
-			hasCaptureVol, _ := s.mixer.HasCaptureVolume(card.ID, ctrl.Name)
-			hasCaptureSw, _ := s.mixer.HasCaptureSwitch(card.ID, ctrl.Name)
-
-			isPlayback := hasPlaybackVol || hasPlaybackSw
-			isCapture := hasCaptureVol || hasCaptureSw
-
-			// Determine view type string
-			var view string
-			if isPlayback && !isCapture {
-				view = "playback"
-			} else if isCapture && !isPlayback {
-				view = "capture"
-			} else if isCapture && isPlayback {
-				// Controls with both capabilities - treat as capture if name suggests it
-				view = controlViewType(ctrl.Name)
-			} else {
-				// No recognized capabilities - skip
-				continue
-			}
-
-			// Filter based on view mode (matching alsamixer logic)
-			if viewMode == ViewModePlayback && view != "playback" {
-				continue
-			}
-			if viewMode == ViewModeCapture && view != "capture" {
-				continue
-			}
-
-			// Additional filtering: skip internal ALSA controls that aren't user-relevant
-			// This matches alsamixer's behavior of filtering out low-level PCM controls
-			if shouldSkipControl(ctrl.Name, view) {
-				continue
-			}
-
-			volumes, err := s.mixer.GetVolume(card.ID, ctrl.Name)
-			volumeNow := 0
-			if err == nil && len(volumes) > 0 {
-				volumeNow = volumes[0]
-			}
-
-			// Check if there's a corresponding mute switch (ends with " Switch")
-			muteControlName := strings.Replace(ctrl.Name, " Volume", " Switch", 1)
-			muted, muteErr := s.mixer.GetMute(card.ID, muteControlName)
-			hasMute := muteErr == nil
-
-			// Check if there's a corresponding capture switch (for capture controls)
-			var hasCapture bool
-			var captureActive bool
-			if view == "capture" || isCapture {
-				captureControlName := strings.Replace(ctrl.Name, " Volume", " Switch", 1)
-				capMuted, capErr := s.mixer.GetMute(card.ID, captureControlName)
-				hasCapture = capErr == nil
-				captureActive = !capMuted // Capture active means not muted
-			}
-
-			cv.Controls = append(cv.Controls, controlView{
-				ID:         controlID(card.ID, ctrl.Name),
-				CardID:     card.ID,
-				Name:       ctrl.Name,
-				BaseName:   extractBaseName(ctrl.Name),
-				HasVolume:  true,
-				HasMute:    hasMute,
-				HasCapture: hasCapture,
-				VolumeMin:  0,
-				VolumeMax:  100,
-				// Calculate step as ceiling to ensure max reaches 100%
-				VolumeStep:       int(math.Ceil(100.0 / float64(ctrl.Max-ctrl.Min+1))),
-				VolumeNow:        volumeNow,
-				VolumeText:       fmt.Sprintf("%d%%", volumeNow),
-				VolumeAriaLabel:  fmt.Sprintf("%s volume", ctrl.Name),
-				MuteAriaLabel:    fmt.Sprintf("%s mute", ctrl.Name),
-				CaptureAriaLabel: fmt.Sprintf("%s capture", ctrl.Name),
-				Muted:            muted,
-				CaptureActive:    captureActive,
-				View:             view,
-			})
-		}
+		cv.Controls = s.simpleControlViews(card, viewMode)
 
 		if ids, ok := s.layouts[card.Name]; ok {
 			cv.Controls = applyLayout(cv.Controls, ids)
@@ -452,6 +334,7 @@ func (s *Server) setupRoutes() {
 		}
 
 		data := pageData{
+			Version:      buildLabel,
 			Theme:        string(theme),
 			Cards:        s.loadCardsForFilter(int(selectedCardID), ViewModeAll),
 			SelectedCard: selectedCardID,
@@ -480,12 +363,13 @@ func (s *Server) setupRoutes() {
 	}))
 
 	// Control endpoints (legacy - keep for backwards compatibility)
-	s.mux.HandleFunc("POST /control/volume", s.VolumeHandler)
+	s.mux.HandleFunc("POST /control/volume", s.LegacyVolumeHandler)
+	s.mux.HandleFunc("POST /card/{cardId}/volume/{volumeId}", s.SimpleVolumeHandler)
 	s.mux.HandleFunc("POST /control/mute", s.MuteHandler)
 	s.mux.HandleFunc("POST /control/capture", s.CaptureHandler)
 
 	// RESTful API endpoints
-	s.mux.HandleFunc("POST /card/{cardId}/control/{controlName}/volume", s.CardControlVolumeHandler)
+	s.mux.HandleFunc("POST /card/{cardId}/control/{controlName}/volume", s.LegacyVolumeHandler)
 	s.mux.HandleFunc("POST /card/{cardId}/control/{controlName}/mute", s.CardControlMuteHandler)
 	s.mux.HandleFunc("POST /card/{cardId}/control/{controlName}/capture", s.CardControlCaptureHandler)
 

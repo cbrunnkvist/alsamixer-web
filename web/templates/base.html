@@ -69,6 +69,7 @@
         </span>
       </div>
       {{if or (eq $theme "linux-console") (eq $theme "ice") (eq $theme "modern") (eq $theme "muji") (eq $theme "neon")}}<div class="mixer-keys" aria-hidden="true"><kbd>Tab</kbd> next <kbd>←↑→↓</kbd> adjust <kbd>Home</kbd><kbd>End</kbd> min / max <kbd>Space</kbd> toggle</div>{{end}}
+      <small class="app-version">Build {{.Version}}</small>
     </footer>
   </body>
 </html>

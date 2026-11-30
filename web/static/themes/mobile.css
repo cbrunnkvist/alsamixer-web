@@ -421,6 +421,15 @@ body {
     inset 0 -2px 4px rgba(0, 0, 0, 0.2);
 }
 
+.theme-mobile .mixer-control:has(.mixer-control__toggle--mute[aria-checked="true"]) .mixer-control__volume-fill {
+  background: var(--mobile-text-tertiary);
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.theme-mobile .mixer-control:has(.mixer-control__toggle--mute[aria-checked="true"]) .mixer-control__value {
+  color: var(--mobile-text-secondary);
+}
+
 /* Touch handle indicator */
 .mixer-control__volume-fill::after {
   content: "";

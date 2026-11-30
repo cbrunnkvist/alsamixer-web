@@ -42,10 +42,10 @@
 {{end}}
 
 {{define "control"}}
-<article class="mixer-control" id="control-{{.CardID}}-{{.ID}}" data-control-id="{{.ID}}" data-card-id="{{.CardID}}" data-control-name="{{.Name}}" data-base-name="{{.BaseName}}" data-control-view="{{.View}}">
+<article class="mixer-control" id="control-{{.CardID}}-{{.ID}}" data-control-id="{{.ID}}" data-volume-id="{{.VolumeID}}" data-card-id="{{.CardID}}" data-control-name="{{.Name}}" data-base-name="{{.BaseName}}" data-control-view="{{.View}}">
   <header class="mixer-control__header">
     <div class="mixer-control__title-row">
-      <h3 class="mixer-control__label">{{.Name}}</h3>
+      <h3 class="mixer-control__label">{{if .Label}}{{.Label}}{{else}}{{.Name}}{{end}}</h3>
     </div>
     {{if .Description}}
     <p class="mixer-control__description" id="control-desc-{{.ID}}">{{.Description}}</p>
@@ -61,10 +61,11 @@
         <input type="range" class="mixer-control__range"
           id="volume-{{.CardID}}-{{.ID}}" min="{{.VolumeMin}}" max="{{.VolumeMax}}" step="1"
           value="{{.VolumeNow}}" aria-label="{{.VolumeAriaLabel}}" aria-valuetext="{{.VolumeText}}"
-          data-card-id="{{.CardID}}" data-control-name="{{.Name}}" data-base-name="{{.BaseName}}">
+          data-card-id="{{.CardID}}" data-control-name="{{.Name}}" data-base-name="{{.BaseName}}" data-volume-id="{{.VolumeID}}">
       </div>
       <output class="mixer-control__value" for="volume-{{.CardID}}-{{.ID}}" aria-hidden="true">{{.VolumeNow}}</output>
     </div>
+    <span role="status" data-volume-status hidden></span>
     {{end}}
 
     {{/* Mute toggle */}}

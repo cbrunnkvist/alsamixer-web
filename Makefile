@@ -5,7 +5,7 @@ ifeq ($(VERSION),)
     VERSION = dev
 endif
 
-LDFLAGS = -ldflags "-s -w -X main.version=$(VERSION)"
+LDFLAGS = -ldflags "-s -w -X github.com/user/alsamixer-web/internal/server.buildVersion=$(VERSION)"
 
 alsamixer-web:
 	go build $(LDFLAGS) -o alsamixer-web ./cmd/alsamixer-web
@@ -21,17 +21,17 @@ run:
 
 BUILDER_IMAGE ?= alsamixer-builder
 
-builder-image:
-	docker build --platform=linux/amd64 -f Dockerfile.builder -t $(BUILDER_IMAGE) .
+builder-image-amd64 builder-image-arm64: builder-image-%:
+	docker build --platform=linux/$* -f Dockerfile.builder -t $(BUILDER_IMAGE):$* .
 
-build-linux-arm64: dist builder-image
-	docker run --rm --platform=linux/arm64 -v "$(PWD)":/src -w /src $(BUILDER_IMAGE) \
-		go build -ldflags "-s -w -X main.version=$(VERSION)" \
+build-linux-arm64: dist builder-image-arm64
+	docker run --rm --platform=linux/arm64 -v "$(PWD)":/src -w /src $(BUILDER_IMAGE):arm64 \
+		go build -ldflags "-s -w -X github.com/user/alsamixer-web/internal/server.buildVersion=$(VERSION)" \
 		-o dist/alsamixer-web-linux-arm64 ./cmd/alsamixer-web
 
-build-linux-amd64: dist builder-image
-	docker run --rm --platform=linux/amd64 -v "$(PWD)":/src -w /src $(BUILDER_IMAGE) \
-		go build -ldflags "-s -w -X main.version=$(VERSION)" \
+build-linux-amd64: dist builder-image-amd64
+	docker run --rm --platform=linux/amd64 -v "$(PWD)":/src -w /src $(BUILDER_IMAGE):amd64 \
+		go build -ldflags "-s -w -X github.com/user/alsamixer-web/internal/server.buildVersion=$(VERSION)" \
 		-o dist/alsamixer-web-linux-amd64 ./cmd/alsamixer-web
 
 DEPLOY_TARGET ?= root@lemox.lan

@@ -95,6 +95,13 @@ func (m *Monitor) Stop() {
 	log.Println("ALSA monitor stopped")
 }
 
+// RefreshVolumes makes the next poll publish a fresh snapshot after a web write.
+func (m *Monitor) RefreshVolumes() {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.lastState = nil
+}
+
 func (m *Monitor) monitorLoop() {
 	defer m.wg.Done()
 
@@ -106,12 +113,13 @@ func (m *Monitor) monitorLoop() {
 	for {
 		select {
 		case <-ticker.C:
+			m.mu.Lock()
 			currentState := m.getCurrentState()
 			if currentState == nil {
+				m.mu.Unlock()
 				continue
 			}
 
-			m.mu.Lock()
 			lastState := m.lastState
 			changed, delta := m.computeDelta(currentState, lastState)
 			if changed {

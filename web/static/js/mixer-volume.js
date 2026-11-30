@@ -15,7 +15,7 @@
   // Serialize requests per slider so the last value cannot be overwritten by
   // an older request that happens to finish later.
   function send(input, final) {
-    var state = states.get(input) || { pending: null, busy: false, timer: null, last: 0 }
+    var state = states.get(input) || { pending: null, busy: false, timer: null, last: 0, confirmed: input.defaultValue }
     states.set(input, state)
     if (state.pending === input.value || (state.pending === null && state.lastValue === input.value)) return
     state.pending = input.value
@@ -33,22 +33,55 @@
     state.lastValue = value
     state.busy = true
     state.last = Date.now()
-    var url = '/card/' + input.dataset.cardId + '/control/' + encodeURIComponent(input.dataset.baseName || input.dataset.controlName) + '/volume'
-    htmx.ajax('POST', url, { values: { value: value }, swap: 'none' }).then(function () {
-      state.busy = false
-      if (state.pending !== null) sendPending(input, state)
-    }, function () {
+    var url = '/card/' + input.dataset.cardId + '/volume/' + input.dataset.volumeId
+    var status = input.closest('.mixer-control__body').querySelector('[data-volume-status]')
+    fetch(url, { method: 'POST', body: new URLSearchParams({ value: value }) })
+      .then(function (response) {
+        if (!response.ok) throw new Error('Volume change rejected')
+        return response.json()
+      })
+      .then(function (result) {
+        state.confirmed = String(result.value)
+        status.textContent = ''
+        status.hidden = true
+        if (state.pending === null && active !== input) {
+          input.value = state.confirmed
+          render(input)
+        }
+      })
+      .catch(function () {
+        state.lastValue = null
+        status.hidden = false
+        status.textContent = 'Volume change rejected by the mixer.'
+        if (state.pending === null) {
+          input.value = state.confirmed
+          render(input)
+        }
+      })
+      .finally(function () {
+        state.busy = false
+        if (state.pending !== null) sendPending(input, state)
+      })
+  }
+
+  window.app.confirmMixerVolume = function (input, value) {
+    input.defaultValue = String(value)
+    var state = states.get(input)
+    if (state) {
+      state.confirmed = String(value)
+      if (state.busy || state.pending !== null) return
       state.lastValue = null
-      state.busy = false
-      if (state.pending !== null) sendPending(input, state)
-    })
+    }
+    if (active === input) return
+    input.value = String(value)
+    render(input)
   }
 
   document.addEventListener('pointerdown', function (event) {
     var input = event.target.closest('.mixer-control__range')
     if (!input) return
     active = input
-    if (window.app.setActiveDrag) window.app.setActiveDrag(input.dataset.cardId, input.dataset.controlName)
+    if (window.app.setActiveDrag) window.app.setActiveDrag(input.dataset.cardId, input.dataset.volumeId)
   })
   document.addEventListener('input', function (event) {
     var input = event.target.closest('.mixer-control__range')
@@ -64,8 +97,14 @@
   })
   function endDrag() {
     if (!active) return
-    send(active, true)
+    var input = active
     active = null
+    send(input, true)
+    var state = states.get(input)
+    if (state && !state.busy && state.pending === null) {
+      input.value = state.confirmed
+      render(input)
+    }
     if (window.app.clearActiveDrag) window.app.clearActiveDrag()
   }
   document.addEventListener('pointerup', endDrag)

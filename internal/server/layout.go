@@ -15,15 +15,29 @@ func layoutID(name string) string {
 	return id
 }
 
+func layoutAliases(c controlView) []string {
+	if c.VolumeID == "" {
+		return []string{layoutID(c.Name)}
+	}
+	if c.LayoutAlias == c.VolumeID {
+		return []string{c.VolumeID}
+	}
+	return []string{c.VolumeID, c.LayoutAlias}
+}
+
 func applyLayout(controls []controlView, ids []string) []controlView {
 	byID := make(map[string]controlView, len(controls))
 	for _, c := range controls {
-		byID[layoutID(c.Name)] = c
+		for _, id := range layoutAliases(c) {
+			byID[id] = c
+		}
 	}
 	result := make([]controlView, 0, len(ids))
+	seen := make(map[string]bool)
 	for _, id := range ids {
-		if c, ok := byID[id]; ok {
+		if c, ok := byID[id]; ok && (c.VolumeID == "" || !seen[c.VolumeID]) {
 			result = append(result, c)
+			seen[c.VolumeID] = true
 		}
 	}
 	return result
@@ -69,19 +83,20 @@ func parseLayouts(cards []cardView, raw []string) (map[string][]string, error) {
 		if card == nil {
 			return nil, fmt.Errorf("card %q not found; use --preview-layout", name)
 		}
-		available := make(map[string]bool)
+		available := make(map[string]int)
 		for _, c := range card.Controls {
-			id := layoutID(c.Name)
-			if available[id] {
-				return nil, fmt.Errorf("card %q has ambiguous control ID %q", name, id)
+			for _, id := range layoutAliases(c) {
+				available[id]++
 			}
-			available[id] = true
 		}
 		used := make(map[string]bool)
 		var ids []string
 		for _, id := range strings.Split(list, ",") {
 			id = strings.TrimSpace(id)
-			if !available[id] {
+			if available[id] > 1 {
+				return nil, fmt.Errorf("card %q has ambiguous control ID %q; use --preview-layout", name, id)
+			}
+			if available[id] == 0 {
 				return nil, fmt.Errorf("unknown control ID %q for card %q; use --preview-layout", id, name)
 			}
 			if used[id] {
@@ -105,14 +120,22 @@ func (s *Server) PreviewLayout(w io.Writer) error {
 		if _, err := fmt.Fprintf(w, "Card %q (ALSA index %d)\n", card.Name, card.ID); err != nil {
 			return err
 		}
-		seen := make(map[string]bool)
-		for i, c := range card.Controls {
-			id := layoutID(c.Name)
-			if seen[id] {
-				return fmt.Errorf("card %q has ambiguous control ID %q", card.Name, id)
+		counts := make(map[string]int)
+		for _, c := range card.Controls {
+			for _, id := range layoutAliases(c) {
+				counts[id]++
 			}
-			seen[id] = true
-			if _, err := fmt.Fprintf(w, "  %d. %-30s [%s] %s\n", i+1, id, c.View, c.Name); err != nil {
+		}
+		previewID := func(c controlView) string {
+			aliases := layoutAliases(c)
+			alias := aliases[len(aliases)-1]
+			if counts[alias] == 1 || c.VolumeID == "" {
+				return alias
+			}
+			return c.VolumeID
+		}
+		for i, c := range card.Controls {
+			if _, err := fmt.Fprintf(w, "  %d. %-30s [%s] %s\n", i+1, previewID(c), c.View, c.Name); err != nil {
 				return err
 			}
 		}
@@ -120,7 +143,7 @@ func (s *Server) PreviewLayout(w io.Writer) error {
 			var names []string
 			for _, c := range card.Controls {
 				if c.View == view {
-					names = append(names, layoutID(c.Name))
+					names = append(names, previewID(c))
 				}
 			}
 			if len(names) > 0 {
