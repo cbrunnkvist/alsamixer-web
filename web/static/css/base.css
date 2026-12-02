@@ -66,6 +66,7 @@ a {
 
 .app-version {
   display: block;
+  overflow-wrap: anywhere;
   margin-block-start: 0.35rem;
   font-size: 0.75rem;
   opacity: 0.8;

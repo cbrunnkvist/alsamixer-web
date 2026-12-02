@@ -63,6 +63,12 @@ All primary build and test operations are managed via the `Makefile`.
     ```
     Replace `./internal/server` with the path to the package and `TestMyHandlerName` with the exact test function name.
 
+### Verify the deployed build
+
+* Before building for deployment, fetch the target branch and confirm the build source includes its expected revision and any fixes under test.
+* Stamp the build with the intended Git revision using the Makefile's `VERSION` variable. For a manual build, use `-ldflags "-X github.com/user/alsamixer-web/internal/server.buildVersion=<revision>"`.
+* Record the artifact SHA-256 before deployment. After restart, fetch a fresh copy of the page from the actual test URL and compare the `app-version` HTML footer with the expected revision and digest. Resolve any mismatch or missing digest before interpreting test results.
+
 ### E2E Tests with Playwright
 
 The project includes E2E tests using Playwright to verify UI functionality. Tests require configuration via environment variables.

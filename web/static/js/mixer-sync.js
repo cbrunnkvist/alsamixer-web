@@ -216,12 +216,14 @@
     }
   }
 
-  function setupSSE() {
+  function setupSSE(retryDelay) {
+    var initialDelay = 1000
     var source = new EventSource('/events')
 
     // Connection status handling
     var statusEl = document.getElementById('connection-status')
     source.onopen = function() {
+      retryDelay = initialDelay
       debug.log('[SSE] ✅ connected')
       if (statusEl) {
         statusEl.classList.remove('is-disconnected')
@@ -235,6 +237,13 @@
         statusEl.classList.add('is-disconnected')
         var valueEl = statusEl.querySelector('[data-connection-state]')
         if (valueEl) valueEl.textContent = document.body.matches('.theme-linux-console, .theme-ice, .theme-modern, .theme-muji, .theme-neon') ? 'Disconnected' : '❌ Disconnected'
+      }
+      // EventSource handles temporary errors itself while CONNECTING.
+      if (source.readyState === EventSource.CLOSED) {
+        source.onerror = null
+        window.setTimeout(function () {
+          setupSSE(Math.min(retryDelay * 2, 30000))
+        }, retryDelay)
       }
     }
 
@@ -291,7 +300,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    setupSSE()
+    setupSSE(1000)
     setupHTMXToggleHandlers()
   })
 })()
