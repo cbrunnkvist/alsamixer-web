@@ -60,7 +60,7 @@
         <div class="mixer-control__volume-fill" aria-hidden="true"></div>
         <input type="range" class="mixer-control__range"
           id="volume-{{.CardID}}-{{.ID}}" min="{{.VolumeMin}}" max="{{.VolumeMax}}" step="1"
-          value="{{.VolumeNow}}" aria-label="{{.VolumeAriaLabel}}" aria-valuetext="{{.VolumeText}}"
+          value="{{.VolumeNow}}" aria-keyshortcuts="1 2 3 4 5 6 7 8 9 0" aria-label="{{.VolumeAriaLabel}}" aria-valuetext="{{.VolumeText}}"
           data-card-id="{{.CardID}}" data-control-name="{{.Name}}" data-base-name="{{.BaseName}}" data-volume-id="{{.VolumeID}}">
       </div>
       <output class="mixer-control__value" for="volume-{{.CardID}}-{{.ID}}" aria-hidden="true">{{.VolumeNow}}</output>
@@ -74,6 +74,7 @@
       type="button"
       class="mixer-control__toggle mixer-control__toggle--mute"
       role="switch"
+      aria-keyshortcuts="M"
       aria-label="{{.MuteAriaLabel}}"
       aria-checked="{{if .Muted}}true{{else}}false{{end}}"
       aria-describedby="mute-help-{{.ID}}"

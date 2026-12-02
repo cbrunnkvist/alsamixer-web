@@ -95,6 +95,48 @@
     render(input)
     send(input, true)
   })
+
+  document.addEventListener('click', function (event) {
+    var control = event.target.closest('.mixer-control:not(.is-filtered)')
+    if (!control) return
+
+    var field = event.target.closest('.mixer-control__range, .mixer-control__toggle')
+    if (!field) field = control.querySelector('.mixer-control__range:not(:disabled), .mixer-control__toggle:not(:disabled)')
+    if (field && event.isTrusted) field.focus({ preventScroll: true })
+  })
+
+  document.addEventListener('keydown', function (event) {
+    if (event.defaultPrevented || event.isComposing || event.repeat ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+
+    var target = event.target
+    if (!target.matches('.mixer-control__range, .mixer-control__toggle')) return
+    var control = target.closest('.mixer-control:not(.is-filtered)')
+    if (!control) return
+
+    if (event.key === 'm') {
+      var mute = control.querySelector('.mixer-control__toggle--mute:not(:disabled)')
+      if (!mute) return
+      event.preventDefault()
+      mute.click()
+      return
+    }
+
+    if (!/^[0-9]$/.test(event.key)) return
+    var input = control.querySelector('.mixer-control__range:not(:disabled)')
+    if (!input) return
+
+    event.preventDefault()
+    var fraction = (Number(event.key) || 10) / 10
+    var min = Number(input.min)
+    var max = Number(input.max)
+    var value = String(Math.round(min + (max - min) * fraction))
+    if (input.value === value) return
+
+    input.value = value
+    input.dispatchEvent(new Event('change', { bubbles: true }))
+  })
+
   function endDrag() {
     if (!active) return
     var input = active
