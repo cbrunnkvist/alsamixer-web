@@ -42,6 +42,29 @@ By default runs on `0.0.0.0:8080`. Override with `--bind` and `--port`:
 ./alsamixer-web --bind 127.0.0.1 --port 9000
 ```
 
+## Control layout
+
+Run `alsamixer-web --preview-layout` on the machine with the sound cards to
+list each card's current controls, short IDs, and Playback and Capture ordering.
+The actual number of controls visible above the fold depends on the theme and
+window size. IDs derive from control names and do not depend on the card index.
+
+Use a repeatable `--override-layout` flag to select and order controls per exact
+card name. Controls omitted from that card's list are hidden; other cards keep
+their default layout. For example:
+
+```sh
+alsamixer-web --override-layout='PCH=pre-amp,master-playback-volume,speaker-playback-volume'
+```
+
+Add `--preview-layout` to that command to inspect the resulting order without
+starting the web server. The same order is filtered for Playback and Capture
+views. Invalid, duplicate or ambiguous card names and IDs fail at startup;
+run the preview without overrides to see available IDs. To make an override
+persistent under systemd, add the flag to the application's service command.
+The bundled LeMox wrapper currently passes only `--port`; update it to pass the
+chosen override when configuring the service.
+
 ## Deployment
 
 The included systemd service file (`alsamixer-web.service`) runs alsamixer-web as a user service:
@@ -87,26 +110,3 @@ alsamixer-web/
 ## License
 
 MIT
-
-## Control layout
-
-Run `alsamixer-web --preview-layout` on the machine with the sound cards to
-list each card's current controls, short IDs, and Playback and Capture ordering.
-The actual number of controls visible above the fold depends on the theme and
-window size. IDs derive from control names and do not depend on the card index.
-
-Use a repeatable `--override-layout` flag to select and order controls per exact
-card name. Controls omitted from that card's list are hidden; other cards keep
-their default layout. For example:
-
-```sh
-alsamixer-web --override-layout='PCH=pre-amp,master-playback-volume,speaker-playback-volume'
-```
-
-Add `--preview-layout` to that command to inspect the resulting order without
-starting the web server. The same order is filtered for Playback and Capture
-views. Invalid, duplicate or ambiguous card names and IDs fail at startup;
-run the preview without overrides to see available IDs. To make an override
-persistent under systemd, add the flag to the application's service command.
-The bundled LeMox wrapper currently passes only `--port`; update it to pass the
-chosen override when configuring the service.
